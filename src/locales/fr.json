@@ -118,5 +118,18 @@
   "OrganizationProfilePage": {
     "title_bar": "Gestion de l’organisation",
     "title_bar_description": "Gérer votre organisation"
+  },
+  "DashboardError": {
+    "title": "Une erreur est survenue",
+    "description": "L'erreur a été signalée automatiquement avec votre contexte utilisateur et organisation.",
+    "retry": "Réessayer"
+  },
+  "Observability": {
+    "dev_panel_title": "Panneau d'observabilité (Développement uniquement)",
+    "dev_panel_description": "Vérifiez la capture d'erreurs Sentry et le contexte LogTape org_id / user_id.",
+    "trigger_client_error": "Déclencher erreur client",
+    "trigger_server_error": "Déclencher erreur serveur",
+    "triggering": "En cours...",
+    "server_error_triggered": "Erreur serveur déclenchée (HTTP {status}), Sentry Event ID : {eventId}"
   }
 }

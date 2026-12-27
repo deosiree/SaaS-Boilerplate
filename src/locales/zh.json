@@ -118,5 +118,18 @@
   "OrganizationProfilePage": {
     "title_bar": "组织管理",
     "title_bar_description": "管理当前组织的成员与配置"
+  },
+  "DashboardError": {
+    "title": "页面渲染出现异常",
+    "description": "错误详情已自动上报至监控系统（含当前用户与组织上下文），你可以点击下方按钮重试恢复。",
+    "retry": "重试恢复"
+  },
+  "Observability": {
+    "dev_panel_title": "可观测性调试面板（仅开发环境可见）",
+    "dev_panel_description": "用于闭环验证 Sentry 前后端报错采集与 LogTape 的 org_id / user_id 日志上下文注入。",
+    "trigger_client_error": "触发前端测试报错",
+    "trigger_server_error": "触发后端接口测试报错",
+    "triggering": "触发中...",
+    "server_error_triggered": "已触发后端测试报错（HTTP {status}），Sentry Event ID：{eventId}（同时可查看终端 LogTape JSON 日志中的 org_id / user_id）"
   }
 }

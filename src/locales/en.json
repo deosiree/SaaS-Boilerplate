@@ -118,5 +118,18 @@
   "OrganizationProfilePage": {
     "title_bar": "Organization Management",
     "title_bar_description": "Manage your organization"
+  },
+  "DashboardError": {
+    "title": "Something went wrong",
+    "description": "The error has been automatically reported with your user and organization context.",
+    "retry": "Try again"
+  },
+  "Observability": {
+    "dev_panel_title": "Observability Debug Panel (Development Only)",
+    "dev_panel_description": "Verify end-to-end Sentry error capture and LogTape org_id / user_id context propagation.",
+    "trigger_client_error": "Trigger Client Error",
+    "trigger_server_error": "Trigger Server Error",
+    "triggering": "Triggering...",
+    "server_error_triggered": "Server error triggered (HTTP {status}), Sentry Event ID: {eventId} (check terminal LogTape JSON logs for org_id / user_id)"
   }
 }

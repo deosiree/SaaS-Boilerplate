@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DashboardHeader } from '@/features/dashboard/DashboardHeader';
+import { DevObservabilityPanel } from '@/features/observability/DevObservabilityPanel';
+import { SentryUserSync } from '@/features/observability/SentryUserSync';
+import { Env } from '@/libs/Env';
 
 type DashboardLayoutProps = {
   params: Promise<{ locale: string }>;
@@ -56,9 +59,12 @@ export default async function DashboardLayout(props: DashboardLayoutProps) {
         </div>
       </div>
 
+      <SentryUserSync />
+
       <div className="min-h-[calc(100vh-72px)] bg-muted">
         <div className="mx-auto max-w-7xl px-3 pt-6 pb-16">
           {props.children}
+          {Env.NODE_ENV === 'development' && <DevObservabilityPanel />}
         </div>
       </div>
     </>
