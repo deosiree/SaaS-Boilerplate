@@ -7,6 +7,7 @@ type DashboardLayoutProps = {
   children: React.ReactNode;
 };
 
+/** 生成控制台页面元数据 */
 export async function generateMetadata(props: DashboardLayoutProps): Promise<Metadata> {
   const { locale } = await props.params;
   const t = await getTranslations({

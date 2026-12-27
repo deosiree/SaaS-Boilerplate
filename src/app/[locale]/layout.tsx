@@ -36,10 +36,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** 为所有已配置语言生成静态路由参数 */
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
+/** 多语言根布局：校验语言合法性并注入 NextIntlClientProvider */
 export default async function RootLayout(props: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;

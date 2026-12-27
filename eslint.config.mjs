@@ -31,6 +31,7 @@ export default antfu(
     ignores: [
       '.alchemy/**/*',
       'migrations/**/*',
+      'pnpm-workspace.yaml',
 
       // explicitly allow .claude
       '!.claude/',

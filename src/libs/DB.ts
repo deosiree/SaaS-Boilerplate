@@ -6,10 +6,10 @@ declare global {
   var cachedDrizzle: ReturnType<typeof createDbConnection> | undefined;
 }
 
-// Stores the db connection in the global scope to prevent multiple instances due to hot reloading with Next.js
+// 将数据库连接缓存到 globalThis 上，避免 Next.js 开发态热更新（HMR）反复创建连接池
 const db = globalThis.cachedDrizzle ?? createDbConnection();
 
-// Only store in global during development to prevent hot reload issues
+// 仅在非生产环境下写入全局缓存
 if (Env.NODE_ENV !== 'production') {
   globalThis.cachedDrizzle = db;
 }

@@ -1,0 +1,122 @@
+{
+  "Index": {
+    "meta_title": "SaaS 模板 - 助你轻松构建与扩展业务的全栈 SaaS 模板",
+    "meta_description": "基于 React、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 落地页与全栈模板。"
+  },
+  "Navbar": {
+    "sign_in": "登录",
+    "sign_up": "注册",
+    "product": "产品",
+    "pricing": "定价",
+    "docs": "文档",
+    "blog": "博客",
+    "about": "关于"
+  },
+  "LocaleSwitcher": {
+    "button_label": "切换语言"
+  },
+  "Hero": {
+    "follow_twitter": "在 Twitter 上关注 @Ixartz",
+    "title": "助你轻松构建与扩展业务的完美 <important>SaaS 模板</important>",
+    "description": "基于 React、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 落地页与全栈模板。",
+    "primary_button": "获取 Next.js SaaS 启动套件",
+    "secondary_button": "前往 GitHub 点赞 Star"
+  },
+  "Features": {
+    "section_subtitle": "核心特性",
+    "section_title": "释放 SaaS 模板的全部潜能",
+    "section_description": "基于 React、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 落地页与全栈模板。",
+    "feature1_title": "Node.js",
+    "feature2_title": "React",
+    "feature3_title": "Tailwind CSS",
+    "feature4_title": "TypeScript",
+    "feature5_title": "Shadcn UI",
+    "feature6_title": "ESLint",
+    "feature_description": "基于 React、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 落地页与全栈模板。"
+  },
+  "Pricing": {
+    "section_subtitle": "定价方案",
+    "section_title": "释放 SaaS 模板的全部潜能",
+    "section_description": "基于 React、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 落地页与全栈模板。",
+    "button_text": "立即开始"
+  },
+  "PricingPlans": {
+    "free_plan_name": "免费版",
+    "premium_plan_name": "专业版",
+    "enterprise_plan_name": "企业版"
+  },
+  "PricingCard": {
+    "free_plan_description": "适合个人开发者",
+    "premium_plan_description": "适合小型团队",
+    "enterprise_plan_description": "适合行业领军企业",
+    "plan_price": "${price}",
+    "plan_interval_month": "/ 月",
+    "plan_interval_year": "/ 年"
+  },
+  "PricingFeatures": {
+    "feature_team_member": "最多 {number} 名团队成员",
+    "feature_website": "最多 {number} 个站点",
+    "feature_storage": "{number} GB 存储空间",
+    "feature_transfer": "{number} TB 月流量",
+    "feature_email_support": "邮件技术支持"
+  },
+  "SponsorLogos": {
+    "sponsored_by": "赞助支持",
+    "clerk_logo": "Clerk 徽标",
+    "sentry_logo": "Sentry 徽标",
+    "crowdin_logo": "Crowdin 徽标",
+    "arcjet_logo": "Arcjet 徽标",
+    "coderabbit_logo": "CodeRabbit 徽标",
+    "nextjs_boilerplate_logo": "Next.js SaaS Boilerplate 徽标"
+  },
+  "FAQ": {
+    "question": "常见问题示例：该模板是否支持多租户与权限管理？",
+    "answer": "支持。模板基于 Clerk 组织体系与 Drizzle ORM 构建，开箱即支持多租户团队切换、成员邀请及数据隔离，并配有严格的类型与测试门禁。"
+  },
+  "CTA": {
+    "title": "准备好了吗？",
+    "description": "立即基于这套高规范基线启动你的下一个 SaaS 产品。",
+    "button_text": "获取 Next.js SaaS 启动套件"
+  },
+  "Footer": {
+    "product": "产品",
+    "docs": "文档",
+    "blog": "博客",
+    "community": "社区",
+    "company": "公司",
+    "terms_of_service": "服务条款",
+    "privacy_policy": "隐私政策",
+    "footer_text": "© {year} {name}。由 <author></author> 用心构建。"
+  },
+  "SignIn": {
+    "meta_title": "登录",
+    "meta_description": "通过直观流畅的登录流程安全访问你的账号。"
+  },
+  "SignUp": {
+    "meta_title": "注册",
+    "meta_description": "快速创建账号并开启你的团队工作区。"
+  },
+  "DashboardLayout": {
+    "meta_title": "SaaS 模板控制台",
+    "meta_description": "基于 Next.js、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 控制台模板。",
+    "home": "概览",
+    "members": "成员管理",
+    "settings": "组织设置"
+  },
+  "DashboardIndexPage": {
+    "title_bar": "控制台",
+    "title_bar_description": "欢迎回到你的工作台",
+    "message_state_title": "开始定制你的应用",
+    "message_state_description": "你可以通过编辑 <code>dashboard/page.tsx</code> 文件来自定义此页面。",
+    "message_state_alternative": "需要更多进阶能力？Next.js 16 与 React 19、多租户与团队、角色与权限、Shadcn UI、oRPC 端到端类型安全、Stripe 支付、明暗主题切换，欢迎体验 <url></url>。",
+    "max_message": "或者需要自托管认证方案（Better Auth）？欢迎体验 <url></url>。"
+  },
+  "UserProfilePage": {
+    "title_bar": "个人资料",
+    "title_bar_description": "查看并管理你的个人账号信息"
+  },
+  "OrganizationProfilePage": {
+    "title_bar": "组织管理",
+    "title_bar_description": "管理当前组织的成员与配置"
+  }
+}

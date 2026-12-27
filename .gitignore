@@ -32,6 +32,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# local pnpm files (CI uses npm ci with package-lock.json)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
 # local env files
 .env*.local
 

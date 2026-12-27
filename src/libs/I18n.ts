@@ -2,18 +2,15 @@ import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 import { routing } from './I18nRouting';
 
-// NextJS Boilerplate uses Crowdin as the localization software.
-// As a developer, you only need to take care of the English (or another default language) version.
-// Other languages are automatically generated and handled by Crowdin.
+// 本项目默认通过 next-intl 管理多语言，并支持与 Crowdin 同步翻译文件。
+// 若未接入 Crowdin，直接维护 src/locales/*.json 即可。
 
-// The localisation files are synced with Crowdin using GitHub Actions.
-// By default, there are 3 ways to sync the message files:
-// 1. Automatically sync on push to the `main` branch
-// 2. Run manually the workflow on GitHub Actions
-// 3. Every 24 hours at 5am, the workflow will run automatically
-
+/**
+ * next-intl 请求级多语言加载配置。
+ * 根据路由参数 `[locale]` 解析当前语言，若不在支持列表中则回退到默认语言。
+ */
 export default getRequestConfig(async ({ requestLocale }) => {
-  // Typically corresponds to the `[locale]` segment
+  // 通常对应 App Router 的 `[locale]` 动态路由段
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested)
     ? requested

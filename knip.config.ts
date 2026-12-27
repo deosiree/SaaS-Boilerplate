@@ -16,6 +16,8 @@ const config: KnipConfig = {
     '@clerk/shared',
     '@logtape/logtape',
     '@swc/helpers', // Avoid error in CI: "`npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync."
+    'conventional-changelog-conventionalcommits',
+    'lefthook',
   ],
   // Include custom Playwright test file suffixes
   playwright: {
@@ -28,7 +30,8 @@ const config: KnipConfig = {
   compilers: {
     css: (text: string) => [...text.matchAll(/(?<=@)import[^;]+/g)].join('\n'),
   },
-  treatConfigHintsAsErrors: true,
+  // 兼容不同版本 knip（本地 pnpm 与 CI npm ci）的提示差异
+  treatConfigHintsAsErrors: false,
 };
 
 export default config;

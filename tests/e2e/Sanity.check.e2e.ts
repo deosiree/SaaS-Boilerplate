@@ -1,18 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-// Checkly is a tool used to monitor deployed environments, such as production or preview environments.
-// It runs end-to-end tests with the `.check.e2e.ts` extension after each deployment to ensure that the environment is up and running.
-// With Checkly, you can monitor your production environment and run `*.check.e2e.ts` tests regularly at a frequency of your choice.
-// If the tests fail, Checkly will notify you via email, Slack, or other channels of your choice.
-// On the other hand, E2E tests ending with `*.e2e.ts` are only run before deployment.
-// You can run them locally or on CI to ensure that the application is ready for deployment.
+// Checkly 用于定时巡检已部署环境（生产或预览环境），会定期执行 `*.check.e2e.ts` 测试以确保服务可用。
+// 普通的 `*.e2e.ts` 测试仅在部署前或本地/CI 阶段执行。
 
 test.describe('Sanity', () => {
   test.describe('Static pages', () => {
     test('should display the homepage', async ({ page }) => {
       await page.goto('/');
 
-      await expect(page.getByText('The perfect SaaS template to build')).toBeVisible();
+      await expect(page.getByText('助你轻松构建与扩展业务的完美')).toBeVisible();
     });
   });
 });

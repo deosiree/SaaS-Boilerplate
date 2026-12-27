@@ -4,13 +4,14 @@ import { twMerge } from 'tailwind-merge';
 import { Env } from '@/libs/Env';
 import { routing } from '@/libs/I18nRouting';
 
+/** 合并 Tailwind CSS 类名并自动处理冲突 */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
 /**
- * Resolves the public base URL of the application.
- * @returns The configured public app URL or the local development URL.
+ * 解析应用的公开基础 URL。
+ * @returns 已配置的公开站点 URL，未配置时回退到本地开发地址。
  */
 export const getBaseUrl = () => {
   if (Env.NEXT_PUBLIC_APP_URL) {
@@ -21,10 +22,10 @@ export const getBaseUrl = () => {
 };
 
 /**
- * Builds a locale-aware path by prefixing non-default locales.
- * @param url The base application-relative path starting with a slash.
- * @param locale The active locale identifier.
- * @returns The localized path, prefixed when the locale is not the default locale.
+ * 根据当前语言构造带前缀的本地化路径（默认语言不加前缀）。
+ * @param url 以斜杠开头的应用相对路径。
+ * @param locale 当前语言标识。
+ * @returns 本地化后的路径；当 locale 为默认语言时原样返回。
  */
 export const getI18nPath = (url: string, locale: string) => {
   if (locale === routing.defaultLocale) {

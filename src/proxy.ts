@@ -20,17 +20,19 @@ const isAuthPage = createRouteMatcher([
   '/:locale/sign-up(.*)',
 ]);
 
+/**
+ * Next.js 16 请求代理中间件：串联 Clerk 鉴权与 next-intl 多语言路由。
+ */
 export default async function proxy(
   request: NextRequest,
   event: NextFetchEvent,
 ) {
-  // Clerk keyless mode doesn't work with i18n, this is why we need to run the middleware conditionally
+  // Clerk keyless 模式与 i18n 存在兼容限制，因此仅对登录页和受保护路由按需触发 Clerk 中间件
   if (
     isAuthPage(request) || isProtectedRoute(request)
   ) {
     return clerkMiddleware(async (auth, req) => {
-      // Check if the current route is protected and requires authentication
-      // If user is not authenticated, redirect them to the sign-in page with proper locale
+      // 受保护路由校验：未登录用户按当前语言重定向至对应登录页
       if (isProtectedRoute(req)) {
         const locale = req.nextUrl.pathname.match(/(\/.*)\/dashboard/)?.at(1) ?? '';
 
@@ -43,8 +45,7 @@ export default async function proxy(
 
       const authObj = await auth();
 
-      // Redirect authenticated users without an organization to the organization selection page
-      // This ensures users are properly associated with an organization before accessing the dashboard
+      // 租户强制绑定：已登录但未选择组织的用户访问控制台时，跳转至组织选择页
       if (
         authObj.userId
         && !authObj.orgId
