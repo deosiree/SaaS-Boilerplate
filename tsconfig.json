@@ -79,13 +79,15 @@
   },
   // 需要排除类型检查的目录
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next/dev/types/validator.ts"
   ],
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".storybook/**/*.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ]
 }
