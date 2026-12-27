@@ -1,190 +1,133 @@
-# 开源企业级 SaaS Boilerplate（中文定制基线版）
+# 后端审计日志模块（`feat/audit-logs`）
 
-<p align="center">
-  <a href="https://react-saas.com"><img height="300" src="public/assets/images/nextjs-starter-banner.png?raw=true" alt="Next.js SaaS Template"></a>
-</p>
-
-🚀 本仓库基于 [ixartz/SaaS-Boilerplate](https://github.com/ixartz/SaaS-Boilerplate) 派生并完成中文工程化定制，内置 **Next.js 16 (App Router)**、**React 19**、**TypeScript**、**Tailwind CSS v4**、**Shadcn UI**、**Clerk 多租户鉴权**、**Drizzle ORM (PostgreSQL / PGlite)**、**next-intl（默认简体中文）**、**LogTape + Sentry** 以及完整的自动化质量门禁（ESLint、Knip、Commitlint、Vitest、Playwright）。
-
-> 本模板的核心目标是在 AI 辅助开发场景下提供**极严苛的自动化质检门禁**，避免代码漂移并沉淀可裁剪的企业级基础设施模块。
+> 本分支基于 `main` 基线增量实现企业级 SaaS **多租户后端审计日志模块（二开 1）**，提供从数据库表结构、服务端零信任写入与自动脱敏、到控制台只读查询面板的完整闭环。基础工程配置与环境搭建说明请参考 `main` 分支的 `README.md`。
 
 ---
 
-## 核心技术栈与特性
+## 一、核心设计目标与安全边界
 
-- ⚡ **Next.js 16 App Router + React 19**（启用 React Compiler）
-- 🔥 **严格 TypeScript 门禁**（`strict`、`noUncheckedIndexedAccess`、`noImplicitReturns` 等全开）
-- 💎 **Tailwind CSS v4 + Shadcn UI / Radix UI**
-- 🔒 **Clerk 认证与多租户组织体系**：支持组织创建/切换、成员邀请、角色权限、MFA、Passkeys 及用户模拟
-- 📦 **Drizzle ORM + PostgreSQL**：本地开箱使用 **PGlite**（免 Docker 零配置），生产环境无缝对接 **Neon** 或标准 PostgreSQL
-- 🌐 **多语言国际化（next-intl）**：已内置 `zh`（**默认简体中文**）、`en`、`fr`，支持 `check:i18n` 自动校验词条完整性
-- ♻️ **T3 Env + Zod**：所有环境变量经过严格类型与启动期校验
-- 📏 **全链路质量门禁**：ESLint（Antfu + Better Tailwind CSS）、Knip（死代码与依赖检查）、Lefthook Git Hooks、Commitlint（**强制中文提交描述**）
-- 🦺 **测试体系**：Vitest（Node 单元测试 + Playwright Browser Mode 组件测试）、Playwright E2E、Storybook
-- 🚨 **可观测性**：Sentry v10 错误监控 + 开发态 Spotlight + LogTape 结构化日志（支持 Better Stack）
-
----
-
-## 环境要求
-
-- **Node.js 24+**（已测试 `v26.x`）
-- **npm**（CI 默认使用 `npm ci`）或 **pnpm**
+1. **服务端零信任身份与租户绑定**
+   * 写入接口 `recordAuditLog()` 与查询接口 `listOrgAuditLogs()` 均直接通过 `@clerk/nextjs/server` 的 `await auth()` 获取当前登录 `userId` 和所属组织 `orgId`。
+   * **严禁**从调用方入参或前端请求体接收 `orgId` / `actorId`，从源头杜绝跨租户越权写入与身份伪造。
+2. **变更快照敏感字段自动脱敏**
+   * 写入 `diff`（`before` / `after`）前自动执行递归脱敏 `sanitizeAuditDiff()`，将键名匹配 `password`、`secret`、`token`、`apiKey`/`api_key`、`authorization`、`cookie`、`credential` 的字段统一替换为 `'[REDACTED]'`（支持深层嵌套与数组，且设最大递归深度 `8` 防止环引用）。
+3. **业务无感容错与可切换严格模式**
+   * 默认模式下（`strict: false`），若审计落库失败仅记录结构化错误日志并上报 Sentry，不阻断主业务流程；涉及高合规场景（如账单/权限变更）可传 `strict: true` 强制抛出异常回滚。
+4. **多租户只读隔离与成员可见性**
+   * `/dashboard/audit-logs` 对同组织所有已认证成员开放只读查看，服务端查询强制附加 `WHERE org_id = auth().orgId`。
 
 ---
 
-## 快速开始
+## 二、分支文件清单与职责
 
-### 1. 安装依赖
-
-```shell
-npm install
-# 或 pnpm install
-```
-
-### 2. 配置环境变量（Clerk 密钥获取指南）
-
-> 💡 仅查看公开营销首页可先跳过此步（`.env` 自带示例公钥）；如需测试登录、注册及 `/dashboard` 控制台，必须完成以下配置。
-
-1. **注册并创建 Clerk 应用**
-   - 打开 [Clerk Dashboard](https://dashboard.clerk.com/) 注册并登录（若遇到 `Sign-ups from this network aren't allowed`，请在注册那一步临时关闭 VPN/代理，走本地直连或手机热点即可）；
-   - 登录后点击 **Create application**，填写应用名称并勾选所需登录方式（如 Email、Google、GitHub）。
-2. **获取两个核心密钥**
-   - 进入新建的应用控制台，在左侧菜单找到 **`Configure`** -> **`API keys`**（部分布局为 `Configure` -> `Developers` -> `API keys`）；
-   - 在 **Quick Copy** 区域切换至 **`Next.js`** 标签页：
-     - **`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`**：直接复制以 `pk_test_...` 开头的公开密钥；
-     - **`CLERK_SECRET_KEY`**：点击 **`Insert a new secret key`**（或显示/生成密钥按钮），复制以 `sk_test_...` 开头的服务端密钥（⚠️ 新生成的 Secret Key 仅完整展示一次，请立即保存）。
-3. **开启多租户组织功能（必做）**
-   - 在左侧菜单进入 **`Configure`** -> **`Organization settings`**，点击 **`Enable Organizations`**；
-   - 成员模式推荐选择 **`Membership required`**（B2B 多租户强制归属组织，配合 `/onboarding/organization-selection` 流程）。
-4. **写入 `.env.local`（已被 `.gitignore` 忽略）并重启开发服务**
-
-```shell
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_你的_clerk_publishable_key
-CLERK_SECRET_KEY=sk_test_你的_clerk_secret_key
-
-# 可选：Sentry 错误上报（开发态不填会自动走本地 Spotlight）
-NEXT_PUBLIC_SENTRY_DSN=
-```
-
-### 3. 启动本地开发
-
-```shell
-npm run dev
-```
-
-该命令会同时启动：
-- 本地 PGlite PostgreSQL 服务并自动执行数据库迁移（`db-server:file`）
-- Next.js 开发服务器（`http://localhost:3000`）
-- Sentry Spotlight 本地错误面板
+| 文件路径 | 职责说明 |
+| :--- | :--- |
+| `src/models/Schema.ts` | 新增 `auditLogsSchema`（`audit_logs` 表）及 `AuditActorType` / `AuditLogDiff` 类型定义 |
+| `migrations/0001_silky_plazm.sql` | Drizzle 自动生成的 `audit_logs` 建表与索引迁移 SQL |
+| `src/libs/audit.ts` | 封装 `recordAuditLog()`、`listOrgAuditLogs()` 与敏感字段递归脱敏逻辑 |
+| `src/libs/audit.test.ts` | 审计模块 Vitest 单元测试（覆盖鉴权拦截、脱敏、异常处理、多租户查询共 6 个用例） |
+| `src/app/[locale]/(auth)/dashboard/audit-logs/page.tsx` | 控制台只读审计日志列表页（筛选、分页、`diff` JSON 展开查看） |
+| `src/app/[locale]/(auth)/dashboard/audit-logs/actions.ts` | 开发态专用的示例写入 Server Action（生产环境调用直接拒绝） |
+| `src/app/[locale]/(auth)/dashboard/layout.tsx` | 在控制台顶部导航新增「审计日志」入口 |
+| `src/locales/{zh,en,fr}.json` | 补齐审计日志导航及页面全部三语词条 |
 
 ---
 
-## 工程目录结构
+## 三、数据库表结构（`audit_logs`）
 
-```shell
-.
-├── README.md                       # 项目说明文档
-├── commitlint.config.ts            # Git 提交规范（强制 Conventional Commits + 中文描述）
-├── lefthook.yml                    # Git Hook 门禁（pre-commit / commit-msg）
-├── knip.config.ts                  # 未使用文件/导出/依赖检测配置
-├── drizzle.config.ts               # Drizzle ORM 迁移配置
-├── migrations                      # 数据库迁移 SQL 文件
-├── skills/saas-builder/SKILL.md    # AI 编程助手工程规范技能文件
-├── src
-│   ├── app                         # Next.js App Router 路由与页面
-│   ├── components                  # 通用 UI 与 Shadcn 基础组件
-│   ├── features                    # 业务特性组件
-│   ├── libs                        # 基础设施封装（Env、DB、Logger、I18n 等）
-│   ├── locales                     # 多语言词条（zh.json / en.json / fr.json）
-│   ├── models                      # Drizzle 数据库表 Schema
-│   ├── proxy.ts                    # Next.js 16 请求代理（Clerk + next-intl）
-│   ├── instrumentation.ts          # Sentry 服务端/Edge 初始化
-│   ├── instrumentation-client.ts   # Sentry 浏览器端初始化
-│   ├── styles                      # Tailwind 全局样式与主题 Token
-│   ├── templates                   # 营销页模板区块
-│   ├── types                       # TypeScript 类型定义
-│   └── utils                       # 工具函数与全局应用配置（AppConfig.ts）
-└── tests
-    ├── e2e                         # Playwright E2E 与 Checkly 巡检测试
-    └── integration                 # 集成测试
+| 字段名 | 类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | `serial` | `PRIMARY KEY` | 自增主键 |
+| `org_id` | `text` | `NOT NULL` | Clerk 组织 ID（租户隔离核心键） |
+| `actor_id` | `text` | `NOT NULL` | 操作主体 ID（来自 Clerk `userId`） |
+| `actor_type` | `text` | `NOT NULL DEFAULT 'user'` | 主体类型：`user` \| `ai` \| `system` |
+| `action` | `text` | `NOT NULL` | 动作标识，推荐格式 `<资源>.<动词>`（如 `settings.updated`） |
+| `target_type` | `text` | `NOT NULL` | 目标资源类型（如 `organization_settings`） |
+| `target_id` | `text` | `NOT NULL` | 目标资源唯一标识 |
+| `diff` | `jsonb` | `NULLABLE` | 脱敏后的 `{ before?: ..., after?: ... }` 变更快照 |
+| `created_at` | `timestamp` | `NOT NULL DEFAULT now()` | 记录创建时间（UTC） |
+
+**复合索引**：
+* `audit_logs_org_created_idx (org_id, created_at)`：加速按租户时间倒序分页查询；
+* `audit_logs_org_action_idx (org_id, action)`：加速按租户与动作筛选。
+
+---
+
+## 四、业务代码调用示例
+
+在任意已登录且包含组织上下文的 Server Action / Route Handler 中直接调用：
+
+```ts
+import { recordAuditLog } from '@/libs/audit';
+
+await recordAuditLog({
+  actorType: 'user', // 可选：'user' | 'ai' | 'system'，默认 'user'
+  action: 'project.updated',
+  targetType: 'project',
+  targetId: projectId,
+  diff: {
+    before: { name: oldName, apiKey: 'sk_old_xxx' }, // apiKey 会自动脱敏为 '[REDACTED]'
+    after: { name: newName, apiKey: 'sk_new_yyy' },
+  },
+  strict: false, // 可选：高合规操作可设为 true
+});
 ```
 
 ---
 
-## 质量门禁与常用命令
+## 五、完整验证指南（可逐项复现）
 
-每次代码变更及提交前，建议（且 `lefthook` 会自动）执行以下门禁：
+### 1. 静态质量与单元测试门禁验证
 
-```shell
-npx next typegen        # 生成 Next.js 路由与资源类型（首次拉取或新增路由后执行）
-npm run check:types     # TypeScript 严格类型检查
-npm run lint            # ESLint 代码与 Tailwind 规范检查
-npm run check:deps      # Knip 检查未使用导出/依赖
-npm run check:i18n      # 检查 zh.json / en.json / fr.json 词条同步
-npm run test            # 运行 Vitest 单元测试与组件测试
-```
-
-### 数据库操作
-
-修改 `src/models/Schema.ts` 后，执行：
+在分支根目录执行全套自动化门禁：
 
 ```shell
-npm run db:generate     # 生成 Drizzle 迁移 SQL
-npm run db:migrate      # 手动执行迁移（npm run dev 会自动执行）
-npm run db:studio       # 打开 Drizzle Studio 可视化查看数据库
+pnpm exec next typegen     # 生成路由类型
+pnpm run check:types      # TypeScript 严格类型检查（预期 0 错误）
+pnpm run lint             # ESLint 与 Tailwind 规范检查（预期 0 错误）
+pnpm run check:deps       # Knip 未使用导出/依赖检查（预期 0 错误）
+pnpm run check:i18n       # zh/en/fr 多语言词条一致性检查（预期无缺失/未用 key）
+pnpm run test             # Vitest 单元测试 + 浏览器组件测试（预期 src/libs/audit.test.ts 6/6 通过）
 ```
 
-### 端到端测试（Playwright）
+### 2. 数据库迁移与生产构建验证
+
+验证 `0001_silky_plazm.sql` 可在 PostgreSQL/PGlite 上正确执行并完成 Next.js 生产构建：
 
 ```shell
-npx playwright install  # 首次在新环境运行前安装浏览器内核
-npm run test:e2e        # 运行 E2E 测试
+# Windows PowerShell 示例：
+$env:NEXT_PUBLIC_SENTRY_DISABLED='true'; pnpm run build-local
+
+# Linux / macOS / Git Bash 示例：
+NEXT_PUBLIC_SENTRY_DISABLED=true pnpm run build-local
 ```
 
-### 生产构建与本地验证
+**预期结果**：
+* 控制台输出 `[✓] migrations applied successfully!`；
+* 构建产物路由清单包含动态路由 `ƒ /[locale]/dashboard/audit-logs`。
 
-```shell
-npm run build-local     # 使用内存版 PGlite 完成完整 Next.js 生产构建校验
-npm run build-stats     # 启用 Bundle Analyzer 分析产物体积
-```
+### 3. 本地开发态功能端到端人工验证
+
+确保已在 `.env.local` 配置好真实的 Clerk 密钥并开启 Organization：
+
+1. **启动开发服务**：
+   ```shell
+   pnpm dev
+   ```
+2. **登录并进入页面**：
+   * 访问 `http://localhost:3000`，登录账号并选择/创建一个组织（Organization）；
+   * 点击控制台顶部导航栏的 **「审计日志」**，进入 `http://localhost:3000/dashboard/audit-logs`。
+3. **验证写入与敏感字段脱敏**：
+   * 在开发环境下，页面顶部会显示「写入示例审计日志」测试条；点击按钮触发 Server Action 写入一条测试数据；
+   * 刷新/重验证后表格立即出现新记录，点击 **「查看变更对比」** 展开 JSON，确认 `webhookSecret` 已自动脱敏为 `"[REDACTED]"`（生产环境下该测试条自动隐藏，且后端 Action 会拒绝调用）。
+4. **验证筛选与分页**：
+   * 在筛选栏输入动作关键词（如 `settings`）、切换操作主体（`用户` / `AI 助手` / `系统`）或选择起止日期后点击「筛选」，观察 URL 查询参数与列表过滤结果一致；点击「重置」恢复默认列表。
+5. **验证多租户数据隔离**：
+   * 通过左上角组织切换器切换到另一个组织（或新建组织），确认「审计日志」列表完全看不到前一个组织的记录。
 
 ---
 
-## Git 提交规范（中文强制门禁）
+## 六、基于本分支裁剪或复用说明
 
-项目通过 `lefthook.yml` + `commitlint.config.ts` 强制校验提交信息：
-
-- **格式**：`<type>(<scope>): <中文描述>`（保留 Conventional Commits 前缀以便自动化生成变更日志）
-- **规则**：`subject` 描述部分**必须包含中文字符**，长度建议控制在 100 字符以内。
-- **示例**：
-  - ✅ `feat(audit): 新增后端审计日志表与只读管理页面`
-  - ✅ `docs: 汉化项目文档并配置中文提交规范`
-  - ❌ `feat: add audit logs`（将被 Commitlint 拦截）
-
-也可使用交互式提交向导：
-
-```shell
-npm run commit
-```
-
----
-
-## 多语言与定制指南
-
-- 在代码中全局搜索 `FIXME:` 可快速定位所有待定制的产品占位项。
-- 全局应用名称、支持语言与默认语言配置位于 `src/utils/AppConfig.ts`（当前默认语言为 `zh` 简体中文）。
-- 新增界面文案时，请同步更新 `src/locales/zh.json`、`src/locales/en.json` 和 `src/locales/fr.json`，并运行 `npm run check:i18n` 校验。
-
----
-
-## 可观测性与外部服务对接
-
-- **Sentry 错误监控**：在 `.env.local` 中配置 `NEXT_PUBLIC_SENTRY_DSN` 即可在生产/开发环境中将异常上报至 Sentry；生产构建上传 Source Map 需在环境变量中配置 `SENTRY_ORGANIZATION` 与 `SENTRY_PROJECT`。
-- **Better Stack 日志**：在环境变量中配置 `NEXT_PUBLIC_BETTER_STACK_SOURCE_TOKEN` 与 `NEXT_PUBLIC_BETTER_STACK_INGESTING_HOST` 后，LogTape 会自动同步上报结构化 JSON 日志。
-- **Crowdin（可选）**：如不需要 Crowdin 自动同步，可在 GitHub Actions 中移除或禁用 `synchronize-with-crowdin` 任务，直接手动维护 `src/locales/*.json`。
-
----
-
-## License
-
-基于 MIT 协议开源，详见 [LICENSE](LICENSE)。
+* **如果新项目需要审计模块**：可直接从本分支合入（`git merge feat/audit-logs`），或按上方「分支文件清单」中的 8 组文件整体迁移并运行 `pnpm run db:migrate`。
+* **如果新项目不需要审计模块**：保持 `main` 基线纯净不合入本分支即可，零额外依赖与表结构负担。
