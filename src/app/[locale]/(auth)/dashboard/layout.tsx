@@ -51,6 +51,10 @@ export default async function DashboardLayout(props: DashboardLayoutProps) {
                 href: '/dashboard/organization-profile',
                 label: t('settings'),
               },
+              {
+                href: '/dashboard/audit-logs',
+                label: t('audit_logs'),
+              },
             ]}
           />
         </div>

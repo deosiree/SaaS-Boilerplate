@@ -101,7 +101,8 @@
     "meta_description": "基于 Next.js、TypeScript、Shadcn UI 和 Tailwind CSS 构建的免费开源 SaaS 控制台模板。",
     "home": "概览",
     "members": "成员管理",
-    "settings": "组织设置"
+    "settings": "组织设置",
+    "audit_logs": "审计日志"
   },
   "DashboardIndexPage": {
     "title_bar": "控制台",
@@ -118,5 +119,35 @@
   "OrganizationProfilePage": {
     "title_bar": "组织管理",
     "title_bar_description": "管理当前组织的成员与配置"
+  },
+  "AuditLogsPage": {
+    "meta_title": "审计日志",
+    "meta_description": "查看当前组织的操作审计与变更留痕记录。",
+    "title_bar": "审计日志",
+    "title_bar_description": "查看当前组织内所有关键操作与数据变更记录（只读）",
+    "dev_banner_hint": "仅开发环境可见：可一键写入一条含敏感字段脱敏示例的审计日志，用于验证落库与筛选。",
+    "dev_create_sample": "写入示例审计日志",
+    "filter_action": "动作名称",
+    "filter_action_placeholder": "如 settings.updated",
+    "filter_actor_type": "操作主体",
+    "actor_all": "全部主体",
+    "actor_user": "用户",
+    "actor_ai": "AI 助手",
+    "actor_system": "系统",
+    "filter_from": "开始日期",
+    "filter_to": "结束日期",
+    "filter_submit": "筛选",
+    "filter_reset": "重置",
+    "empty_state": "暂无符合条件的审计日志记录。",
+    "col_time": "时间 (UTC)",
+    "col_actor": "操作主体",
+    "col_action": "动作",
+    "col_target": "目标资源",
+    "col_diff": "变更详情",
+    "view_diff": "查看变更对比",
+    "no_diff": "无变更快照",
+    "pagination_summary": "共 {total} 条记录 · 第 {page} / {totalPages} 页",
+    "prev_page": "上一页",
+    "next_page": "下一页"
   }
 }

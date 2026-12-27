@@ -101,7 +101,8 @@
     "meta_description": "Un template gratuit et open-source de landing page pour votre entreprise SaaS, construit avec Next.js, TypeScript, Shadcn UI et Tailwind CSS.",
     "home": "Accueil",
     "members": "Membres",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "audit_logs": "Journal d'audit"
   },
   "DashboardIndexPage": {
     "title_bar": "Tableau de bord",
@@ -118,5 +119,35 @@
   "OrganizationProfilePage": {
     "title_bar": "Gestion de l’organisation",
     "title_bar_description": "Gérer votre organisation"
+  },
+  "AuditLogsPage": {
+    "meta_title": "Journal d'audit",
+    "meta_description": "Consulter l'historique d'audit en lecture seule de votre organisation.",
+    "title_bar": "Journal d'audit",
+    "title_bar_description": "Historique d'activité et de modifications en lecture seule pour votre organisation",
+    "dev_banner_hint": "Développement uniquement : insérer un événement d'audit d'exemple (avec masquage automatique des secrets).",
+    "dev_create_sample": "Ajouter un exemple",
+    "filter_action": "Action",
+    "filter_action_placeholder": "ex. settings.updated",
+    "filter_actor_type": "Acteur",
+    "actor_all": "Tous",
+    "actor_user": "Utilisateur",
+    "actor_ai": "IA",
+    "actor_system": "Système",
+    "filter_from": "Date de début",
+    "filter_to": "Date de fin",
+    "filter_submit": "Filtrer",
+    "filter_reset": "Réinitialiser",
+    "empty_state": "Aucun journal d'audit ne correspond aux filtres.",
+    "col_time": "Date (UTC)",
+    "col_actor": "Acteur",
+    "col_action": "Action",
+    "col_target": "Cible",
+    "col_diff": "Différences",
+    "view_diff": "Voir les détails",
+    "no_diff": "Aucune modification",
+    "pagination_summary": "{total} entrées · Page {page} sur {totalPages}",
+    "prev_page": "Précédent",
+    "next_page": "Suivant"
   }
 }

@@ -101,7 +101,8 @@
     "meta_description": "A free and open-source landing page template for your SaaS business, built with Next.js, TypeScript, Shadcn UI, and Tailwind CSS.",
     "home": "Home",
     "members": "Members",
-    "settings": "Settings"
+    "settings": "Settings",
+    "audit_logs": "Audit Logs"
   },
   "DashboardIndexPage": {
     "title_bar": "Dashboard",
@@ -118,5 +119,35 @@
   "OrganizationProfilePage": {
     "title_bar": "Organization Management",
     "title_bar_description": "Manage your organization"
+  },
+  "AuditLogsPage": {
+    "meta_title": "Audit Logs",
+    "meta_description": "Inspect read-only audit trail events for your organization.",
+    "title_bar": "Audit Logs",
+    "title_bar_description": "Read-only activity and change trail scoped to your organization",
+    "dev_banner_hint": "Development only: insert a sample audit record (with automatic secret redaction) to verify storage and filtering.",
+    "dev_create_sample": "Insert sample log",
+    "filter_action": "Action",
+    "filter_action_placeholder": "e.g. settings.updated",
+    "filter_actor_type": "Actor Type",
+    "actor_all": "All actors",
+    "actor_user": "User",
+    "actor_ai": "AI",
+    "actor_system": "System",
+    "filter_from": "From date",
+    "filter_to": "To date",
+    "filter_submit": "Filter",
+    "filter_reset": "Reset",
+    "empty_state": "No audit logs match the current filters.",
+    "col_time": "Time (UTC)",
+    "col_actor": "Actor",
+    "col_action": "Action",
+    "col_target": "Target",
+    "col_diff": "Diff",
+    "view_diff": "View diff",
+    "no_diff": "No diff",
+    "pagination_summary": "{total} records · Page {page} of {totalPages}",
+    "prev_page": "Previous",
+    "next_page": "Next"
   }
 }
