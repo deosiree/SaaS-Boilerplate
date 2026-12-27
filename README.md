@@ -41,17 +41,26 @@ npm install
 # 或 pnpm install
 ```
 
-### 2. 配置环境变量
+### 2. 配置环境变量（Clerk 密钥获取指南）
 
-在项目根目录创建 `.env.local`（已被 `.gitignore` 忽略，切勿提交敏感密钥），并配置 Clerk 密钥：
+> 💡 仅查看公开营销首页可先跳过此步（`.env` 自带示例公钥）；如需测试登录、注册及 `/dashboard` 控制台，必须完成以下配置。
 
-1. 前往 [Clerk.com](https://go.clerk.com/zGlzydF) 创建应用；
-2. 在 Clerk 控制台开启组织功能：`Organization management` -> `Settings` -> `Enable organization`；
-3. 将密钥写入 `.env.local`：
+1. **注册并创建 Clerk 应用**
+   - 打开 [Clerk Dashboard](https://dashboard.clerk.com/) 注册并登录（若遇到 `Sign-ups from this network aren't allowed`，请在注册那一步临时关闭 VPN/代理，走本地直连或手机热点即可）；
+   - 登录后点击 **Create application**，填写应用名称并勾选所需登录方式（如 Email、Google、GitHub）。
+2. **获取两个核心密钥**
+   - 进入新建的应用控制台，在左侧菜单找到 **`Configure`** -> **`API keys`**（部分布局为 `Configure` -> `Developers` -> `API keys`）；
+   - 在 **Quick Copy** 区域切换至 **`Next.js`** 标签页：
+     - **`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`**：直接复制以 `pk_test_...` 开头的公开密钥；
+     - **`CLERK_SECRET_KEY`**：点击 **`Insert a new secret key`**（或显示/生成密钥按钮），复制以 `sk_test_...` 开头的服务端密钥（⚠️ 新生成的 Secret Key 仅完整展示一次，请立即保存）。
+3. **开启多租户组织功能（必做）**
+   - 在左侧菜单进入 **`Configure`** -> **`Organization settings`**，点击 **`Enable Organizations`**；
+   - 成员模式推荐选择 **`Membership required`**（B2B 多租户强制归属组织，配合 `/onboarding/organization-selection` 流程）。
+4. **写入 `.env.local`（已被 `.gitignore` 忽略）并重启开发服务**
 
 ```shell
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=你的_clerk_publishable_key
-CLERK_SECRET_KEY=你的_clerk_secret_key
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_你的_clerk_publishable_key
+CLERK_SECRET_KEY=sk_test_你的_clerk_secret_key
 
 # 可选：Sentry 错误上报（开发态不填会自动走本地 Spotlight）
 NEXT_PUBLIC_SENTRY_DSN=
