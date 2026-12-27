@@ -2,8 +2,8 @@
 {
   "compilerOptions": {
     // ======================================================================
-    // Language & Environment
-    // Defines JavaScript version and runtime environment
+    // 语言与运行环境
+    // 定义编译目标版本与标准库支持
     // ======================================================================
     "target": "ES2017",
     "module": "esnext",
@@ -15,8 +15,8 @@
     "moduleResolution": "bundler",
     "isolatedModules": true,
     // ======================================================================
-    // Type Safety - Foundation
-    // Core type checking settings for a robust codebase
+    // 基础类型安全
+    // 严格模式核心校验开关
     // ======================================================================
     "strict": true,
     "alwaysStrict": true,
@@ -24,8 +24,8 @@
     "noImplicitAny": true,
     "noImplicitThis": true,
     // ======================================================================
-    // Type Safety - Advanced
-    // Additional checks for higher code quality
+    // 进阶类型安全
+    // 额外静态检查，提升代码健壮性
     // ======================================================================
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true,
@@ -38,24 +38,24 @@
     "useUnknownInCatchVariables": true,
     "noImplicitOverride": true,
     // ======================================================================
-    // Interoperability
-    // Settings for working with different file types and modules
+    // 模块互操作性
+    // 兼容 JS 文件与 JSON 导入
     // ======================================================================
     "allowJs": true,
     "checkJs": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
     // ======================================================================
-    // Build & Performance
-    // Settings that affect compilation output and build performance
+    // 构建与性能
+    // 影响类型检查速度与输出行为的选项
     // ======================================================================
     "skipLibCheck": true,
     "removeComments": true,
     "preserveConstEnums": true,
     "forceConsistentCasingInFileNames": true,
     // ======================================================================
-    // Project Structure
-    // Configure import paths and module resolution
+    // 工程路径别名
+    // 配置 @/ 绝对导入映射
     // ======================================================================
     "paths": {
       "@/*": [
@@ -66,19 +66,18 @@
       ]
     },
     // ======================================================================
-    // Next.js Project Configuration
-    // Controls settings specific to Next.js framework
+    // Next.js 专属配置
     // ======================================================================
-    "jsx": "react-jsx", // Uses the React automatic runtime
-    "incremental": true, // Enable faster incremental builds
-    "noEmit": true, // Skip emitting files (Next.js handles this)
+    "jsx": "react-jsx", // 使用 React 自动 JSX 运行时
+    "incremental": true, // 启用增量编译加速
+    "noEmit": true, // 仅做类型检查，构建交由 Next.js 处理
     "plugins": [
       {
         "name": "next"
       }
-    ] // Enable Next.js TypeScript plugin
+    ] // 启用 Next.js TypeScript 插件
   },
-  // Files to include/exclude from the project
+  // 需要排除类型检查的目录
   "exclude": [
     "node_modules"
   ],
@@ -87,7 +86,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".storybook/**/*.ts",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/types/**/*.ts"
   ]
 }

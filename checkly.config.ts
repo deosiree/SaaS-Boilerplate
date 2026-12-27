@@ -1,17 +1,20 @@
 import { defineConfig } from 'checkly';
 import { EmailAlertChannel, Frequency } from 'checkly/constructs';
 
+// 默认告警通知开关：失败、恢复、性能降级均发送通知
 const sendDefaults = {
   sendFailure: true,
   sendRecovery: true,
   sendDegraded: true,
 };
 
+// 邮件告警渠道配置
 const emailChannel = new EmailAlertChannel('email-channel-1', {
   address: process.env.CHECKLY_EMAIL_ADDRESS ?? '',
   ...sendDefaults,
 });
 
+/** Checkly 线上拨测与合成监控配置 */
 export const config = defineConfig({
   projectName: process.env.CHECKLY_PROJECT_NAME ?? '',
   logicalId: process.env.CHECKLY_LOGICAL_ID ?? '',

@@ -1,38 +1,36 @@
 import type { ChromaticConfig } from '@chromatic-com/playwright';
 import { defineConfig, devices } from '@playwright/test';
 
-// Use process.env.PORT by default and fallback to port 3008
-// to avoid conflicts with the Next.js default port 3000.
+// 默认使用 3008 端口跑 E2E 测试，避免与本地 `npm run dev` 默认的 3000 端口冲突
 const PORT = process.env.PORT ?? '3008';
 
-// Set webServer.url and use.baseURL with the location of the WebServer respecting the correct set port
+// 拼接 Playwright 测试服务访问地址
 const baseURL = `http://localhost:${PORT}`;
 
 /**
- * See https://playwright.dev/docs/test-configuration.
+ * Playwright 端到端测试配置：https://playwright.dev/docs/test-configuration
  */
 export default defineConfig<ChromaticConfig>({
   testDir: './tests',
-  // Look for files with the .integ.js or .e2e.js extension
+  // 匹配 *.integ.* 或 *.e2e.* 测试文件
   testMatch: '*.@(integ|e2e).?(c|m)[jt]s?(x)',
-  // Timeout per test, test running locally are slower due to database connections with PGLite
+  // 单个用例超时时间（本地配合 PGlite 建库略慢，设为 30 秒）
   timeout: 30 * 1000,
-  // Fail the build on CI if you accidentally left test.only in the source code.
+  // CI 环境下禁止遗留 test.only
   forbidOnly: !!process.env.CI,
-  // Reporter to use. See https://playwright.dev/docs/test-reporters
+  // 测试报告格式
   reporter: process.env.CI ? 'github' : 'list',
 
   expect: {
-    // Set timeout for async expect matchers
+    // 异步断言默认超时 15 秒
     timeout: 15 * 1000,
   },
 
-  // Run your local dev server before starting the tests:
-  // https://playwright.dev/docs/test-advanced#launching-a-development-web-server-during-the-tests
+  // 测试前自动拉起本地数据库与 Next.js 服务
   webServer: {
     command: process.env.CI
-      ? 'pglite-server -m 100 --run \'run-s db:migrate start\''
-      : 'pglite-server -m 100 --run \'run-s db:migrate dev:next\'',
+      ? 'pglite-server -m 100 --run="node ./node_modules/dotenv-cli/cli.js -c -- run-s db:migrate start"'
+      : 'pglite-server -m 100 --run="node ./node_modules/dotenv-cli/cli.js -c -- run-s db:migrate dev:next"',
     url: baseURL,
     timeout: 60 * 1000,
     reuseExistingServer: !process.env.CI,
@@ -45,30 +43,22 @@ export default defineConfig<ChromaticConfig>({
     },
   },
 
-  // Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions.
   use: {
-    // Use baseURL so to make navigations relative.
-    // More information: https://playwright.dev/docs/api/class-testoptions#test-options-base-url
+    // 设置基础 URL 以支持相对路径跳转
     baseURL,
 
-    // Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
+    // 失败重试时收集 Trace
     trace: process.env.CI ? 'on' : 'retain-on-failure',
 
-    // Record videos when retrying the failed test.
+    // CI 失败重试时录制视频
     video: process.env.CI ? 'retain-on-failure' : undefined,
 
-    // Disable automatic screenshots at test completion when using Chromatic test fixture.
+    // 使用 Chromatic 时关闭自动截图
     disableAutoSnapshot: true,
   },
 
   projects: [
-    // `setup` and `teardown` are used to run code before and after all E2E tests.
-    // These functions can be used to configure Clerk for testing purposes. For example, bypassing bot detection.
-    // In the `setup` file, you can create an account in `Test mode`.
-    // For each test, an organization can be created within this account to ensure total isolation.
-    // After all tests are completed, the `teardown` file can delete the account and all associated organizations.
-    // You can find the `setup` and `teardown` files at: https://nextjs-boilerplate.com/pro-saas-starter-kit
-    // Or, need a Self-hosted auth stack (Better Auth)? Try Next.js Boilerplate Plus: https://nextjs-boilerplate.com/nextjs-saas-starter-kit
+    // setup / teardown 用于全量 E2E 前后的账号与多租户测试环境准备和清理
     { name: 'setup', testMatch: /.*\.setup\.ts/, teardown: 'teardown' },
     { name: 'teardown', testMatch: /.*\.teardown\.ts/ },
     {

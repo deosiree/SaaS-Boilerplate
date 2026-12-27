@@ -1,32 +1,22 @@
 #
-# Your Crowdin credentials
+# Crowdin 鉴权凭据（无需硬编码，直接读取 GitHub Actions Secrets 环境变量）
 #
-# No need modify CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN, you can set them in GitHub Actions secrets
 project_id_env: CROWDIN_PROJECT_ID
 api_token_env: CROWDIN_PERSONAL_TOKEN
 base_path: .
-base_url: 'https://api.crowdin.com' # https://{organization-name}.crowdin.com for Crowdin Enterprise
+base_url: 'https://api.crowdin.com' # Crowdin Enterprise 请改为企业专属域名
 
 #
-# Choose file structure in Crowdin
-# e.g. true or false
+# 在 Crowdin 中保留目录层级结构
 #
 preserve_hierarchy: true
 
 #
-# Files configuration
+# 多语言文件同步映射配置
 #
 files:
   - source: /src/locales/en.json
-
-    #
-    # Where translations will be placed
-    # e.g. "/resources/%two_letters_code%/%original_file_name%"
-    #
+    # 翻译目标文件路径模板
     translation: '/src/locales/%two_letters_code%.json'
-
-    #
-    # File type
-    # e.g. "json"
-    #
+    # 文件格式
     type: json

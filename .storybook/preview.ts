@@ -10,13 +10,13 @@ const preview: Preview = {
       },
     },
     nextjs: {
-      appDirectory: true, // Enable App Router support
+      appDirectory: true, // 启用 Next.js App Router 路由模拟支持
     },
     docs: {
-      toc: true, // Enable table of contents
+      toc: true, // 开启文档右侧目录导航
     },
     a11y: {
-      test: 'todo', // Make a11y tests optional
+      test: 'todo', // 无障碍（a11y）检查设为待办提示而非强阻断
     },
   },
   tags: ['autodocs'],

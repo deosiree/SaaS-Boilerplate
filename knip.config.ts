@@ -1,7 +1,7 @@
 import type { KnipConfig } from 'knip';
 
 const config: KnipConfig = {
-  // Files to exclude from Knip analysis
+  // 排除检查的基础设施与按框架约定自动加载的文件
   ignore: [
     'checkly.config.ts',
     'src/components/ui/*',
@@ -11,26 +11,26 @@ const config: KnipConfig = {
     'src/types/Auth.ts',
     'src/utils/DBConnection.ts',
   ],
-  // Dependencies to ignore during analysis
+  // 忽略检查的依赖（传递依赖、插件内置依赖或按脚本约定的工具）
   ignoreDependencies: [
     '@clerk/shared',
     '@logtape/logtape',
-    '@swc/helpers', // Avoid error in CI: "`npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync."
+    '@swc/helpers', // 避免 CI 中 npm ci 与 lockfile 同步报错
     'conventional-changelog-conventionalcommits',
     'lefthook',
   ],
-  // Include custom Playwright test file suffixes
+  // 指定 Playwright 测试文件后缀
   playwright: {
     entry: ['tests/**/*.@(integ|e2e).ts'],
   },
-  // Binaries to ignore during analysis
+  // 忽略的二进制/脚本参数名
   ignoreBinaries: [
-    'production', // False positive raised with dotenv-cli
+    'production', // dotenv-cli 参数误报
   ],
   compilers: {
     css: (text: string) => [...text.matchAll(/(?<=@)import[^;]+/g)].join('\n'),
   },
-  // 兼容不同版本 knip（本地 pnpm 与 CI npm ci）的提示差异
+  // 兼容本地 pnpm 与 CI npm ci 下不同版本 knip 的提示差异
   treatConfigHintsAsErrors: false,
 };
 

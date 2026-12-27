@@ -1,10 +1,9 @@
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
+  // VSCode 任务配置文档：https://go.microsoft.com/fwlink/?LinkId=733558
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Project wide type checking with TypeScript",
+      "label": "全项目 TypeScript 类型检查",
       "type": "npm",
       "script": "check:types",
       "problemMatcher": ["$tsc"],

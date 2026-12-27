@@ -5,43 +5,43 @@
     "package-lock.json": true
   },
 
-  // TypeScript
-  "js/ts.tsdk.path": "node_modules/typescript/lib", // Use the workspace version of TypeScript
-  "js/ts.tsdk.promptToUseWorkspaceVersion": true, // For security reasons it's require that users opt into using the workspace version of typescript
+  // TypeScript 工作区配置
+  "js/ts.tsdk.path": "node_modules/typescript/lib", // 强制使用项目本地安装的 TypeScript 版本
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true, // 提示切换到工作区 TypeScript 版本
   "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
-    // useRouter should be imported from `libs/I18nNavigation` instead of `next/router`
+    // 优先从 `@/libs/I18nNavigation` 导入路由，避免误导入 `next/router`
     "next/router",
-    // give priority for Link to next/link instead of lucide-react
+    // 优先从 `next/link` 导入 Link，避免误导入 `lucide-react`
     "lucide-react",
-    // Not used in the project and conflicts with `use()` from React
+    // 项目使用 Vitest，排除与 React use() 冲突的 chai
     "chai",
-    // Use Zod v4 instead of v3
+    // 统一使用 Zod v4
     "zod/v3",
-    // Sentry is imported with `import *`
+    // Sentry 需使用 `import * as Sentry` 全量导入
     "@sentry/nextjs",
-    // Use Input from Shadcn UI instead of Input from Postcss
+    // 避免误导入 postcss 的 Input
     "postcss"
   ],
 
-  // Vitest
-  "testing.automaticallyOpenTestResults": "neverOpen", // Don't open the test results automatically
+  // Vitest 测试设置
+  "testing.automaticallyOpenTestResults": "neverOpen", // 不自动弹出测试结果面板
 
-  // I18n
+  // I18n Ally 多语言插件路径
   "i18n-ally.localesPaths": ["src/locales"],
   "i18n-ally.keystyle": "nested",
 
-  // Disable the default formatter, use ESLint instead
+  // 禁用 Prettier，统一使用 ESLint 格式化
   "prettier.enable": false,
   "editor.formatOnSave": false,
 
-  // Auto fix with ESLint on save
+  // 保存时自动执行 ESLint 修复
   "editor.codeActionsOnSave": {
     "source.addMissingImports": "explicit",
     "source.organizeImports": "never",
     "source.fixAll.eslint": "explicit"
   },
 
-  // Enable eslint for all supported languages
+  // 启用 ESLint 校验的文件类型
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -67,7 +67,7 @@
     "github-actions-workflow"
   ],
 
-  // JSON Schema
+  // 信任的 JSON Schema 下载域名
   "json.schemaDownload.trustedDomains": {
     "https://ui.shadcn.com": true
   }

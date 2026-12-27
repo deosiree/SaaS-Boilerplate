@@ -1,6 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Git 忽略文件规则
 
-# dependencies
+# 依赖目录
 /node_modules
 /.pnp
 .pnp.*
@@ -10,61 +10,60 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# 测试产物与覆盖率报告
 /coverage
 /vitest-test-results
 
-# next.js
+# Next.js 构建产物与自动生成文件
 /.next/
 /out/
+AGENTS.md
 
-# production
+# 生产构建输出
 /build
 
-# misc
+# 系统临时文件
 .DS_Store
 *.pem
 Thumbs.db
 
-# debug
+# 调试日志
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local pnpm files (CI uses npm ci with package-lock.json)
+# 本地 pnpm 文件（CI 保持使用 npm ci + package-lock.json）
 pnpm-lock.yaml
 pnpm-workspace.yaml
 
-# local env files
+# 本地环境变量文件（含敏感密钥）
 .env*.local
 
-# Sentry Config File
+# Sentry 构建插件配置文件
 .env.sentry-build-plugin
 
-# local folder
+# 本地临时目录与文件
 local
-
-# local files
 *.local.json
 *.local.rules
 
-# vercel
+# Vercel 部署目录
 .vercel
 
-# typescript
+# TypeScript 增量缓存与自动生成类型
 *.tsbuildinfo
 next-env.d.ts
 
-# Database
+# 本地 PGlite 数据库文件
 *.db
 
-# storybook
+# Storybook 静态构建产物与日志
 storybook-static
 *storybook.log
 build-archive.log
 
-# playwright
+# Playwright 测试报告与缓存
 /test-results/
 /playwright-report/
 /playwright/.cache/

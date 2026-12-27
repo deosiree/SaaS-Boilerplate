@@ -9,45 +9,41 @@ export default antfu(
     nextjs: true,
     typescript: true,
 
-    // Configuration preferences
+    // 基础配置偏好
     lessOpinionated: true,
     isInEditor: false,
 
-    // Code style
+    // 代码风格（强制分号）
     stylistic: {
       semi: true,
     },
 
-    // Format settings
+    // 样式文件格式化（CSS / LESS / SCSS 默认使用 Prettier）
     formatters: {
-      /**
-       * Format CSS, LESS, SCSS files, also the `<style>` blocks in Vue
-       * By default uses Prettier
-       */
       css: true,
     },
 
-    // Ignored paths
+    // 忽略检查的路径
     ignores: [
       '.alchemy/**/*',
       'migrations/**/*',
       'pnpm-workspace.yaml',
 
-      // explicitly allow .claude
+      // 显式允许检查 .claude 目录
       '!.claude/',
     ],
   },
-  // --- Tailwind CSS Rules ---
+  // --- Tailwind CSS 规范校验 ---
   eslintPluginBetterTailwindcss.configs.recommended,
   {
     settings: {
       'better-tailwindcss': {
-        // tailwindcss 4: the path to the entry file of the css based tailwind config (eg: `src/global.css`)
+        // Tailwind CSS v4 入口样式文件路径
         entryPoint: 'src/styles/global.css',
       },
     },
   },
-  // --- E2E Testing Rules ---
+  // --- E2E 测试规范 ---
   {
     files: [
       '**/*.integ.ts',
@@ -55,22 +51,22 @@ export default antfu(
     ],
     ...playwright.configs['flat/recommended'],
   },
-  // --- Storybook Rules ---
+  // --- Storybook 规范 ---
   ...storybook.configs['flat/recommended'],
-  // --- Custom Rule Overrides ---
+  // --- 自定义规则覆盖 ---
   {
     rules: {
-      'antfu/no-top-level-await': 'off', // Allow top-level await
-      'style/brace-style': ['error', '1tbs'], // Use the default brace style
-      'ts/consistent-type-definitions': ['error', 'type'], // Use `type` instead of `interface`
-      'react/purity': 'off', // Allow intentional impure render logic when needed
-      'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring, it's a pain to add a new variable
-      'react/exhaustive-deps': 'off', // Disable exhaustive-deps in useEffect
-      'node/prefer-global/process': 'off', // Allow using `process.env`
-      'test/padding-around-all': 'error', // Add padding in test files
-      'test/prefer-lowercase-title': 'off', // Allow using uppercase titles in test titles
-      'jsdoc/require-jsdoc': 'off', // JSDoc comments are optional
-      'jsdoc/require-returns': 'off', // Return types are optional
+      'antfu/no-top-level-await': 'off', // 允许顶层 await
+      'style/brace-style': ['error', '1tbs'], // 统一使用 1tbs 大括号风格
+      'ts/consistent-type-definitions': ['error', 'type'], // 统一使用 type 而非 interface
+      'react/purity': 'off', // 必要时允许非纯渲染逻辑
+      'react/prefer-destructuring-assignment': 'off', // 不强制解构 props
+      'react/exhaustive-deps': 'off', // 关闭 useEffect 依赖项强校验
+      'node/prefer-global/process': 'off', // 允许使用 process.env
+      'test/padding-around-all': 'error', // 测试用例块之间强制空行
+      'test/prefer-lowercase-title': 'off', // 允许测试标题使用大写字母
+      'jsdoc/require-jsdoc': 'off', // JSDoc 注释不强制要求
+      'jsdoc/require-returns': 'off', // 不强制要求写 @returns
     },
   },
 );

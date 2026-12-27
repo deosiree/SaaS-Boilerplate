@@ -42,14 +42,14 @@ export default defineConfig({
     ],
     reporters: [
       'default',
-      // conditional reporter
+      // CI 环境下启用 GitHub Actions 报告格式
       process.env.CI ? 'github-actions' : {},
     ],
     env: {
-      ...loadEnv('', process.cwd(), ''), // Expose .env variables to Node.js
+      ...loadEnv('', process.cwd(), ''), // 将 .env 中的环境变量注入 Node.js 测试环境
     },
   },
   define: {
-    'process.env': JSON.stringify(loadEnv('', process.cwd(), 'NEXT_PUBLIC_')), // Expose .env variables to browser
+    'process.env': JSON.stringify(loadEnv('', process.cwd(), 'NEXT_PUBLIC_')), // 将 NEXT_PUBLIC_ 变量注入浏览器测试环境
   },
 });

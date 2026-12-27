@@ -4,8 +4,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [
-    // The plugin will run tests for the stories defined in your Storybook config
-    // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+    // 运行 Storybook 中定义的 Story 交互测试
+    // 配置文档：https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
     storybookTest(),
   ],
   test: {

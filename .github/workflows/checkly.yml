@@ -12,9 +12,8 @@ jobs:
     strategy:
       matrix:
         node-version: [24.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
-    # Only run when the deployment was successful
+    # 仅在部署成功时触发拨测
     if: github.event.deployment_status.state == 'success'
 
     name: Test E2E on Checkly
@@ -27,7 +26,7 @@ jobs:
           ref: '${{ github.event.deployment_status.deployment.ref }}'
           fetch-depth: 0
 
-      - name: Set branch name # workaround to detect branch name in "deployment_status" actions
+      - name: Set branch name # 从部署提交中解析分支名
         run: echo "CHECKLY_TEST_REPO_BRANCH=$(git show -s --pretty=%D HEAD | tr -s ',' '\n' | sed 's/^ //' | grep -e 'origin/' | head -1 | sed 's/\origin\///g')" >> $GITHUB_ENV
 
       - name: Set up Node.js environment
@@ -35,18 +34,18 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Run checks # run the checks passing in the ENVIRONMENT_URL and recording a test session.
+      - name: Run checks # 针对 ENVIRONMENT_URL 运行 Checkly 巡检并记录报告
         id: run-checks
         run: npx dotenv -c production -- npx checkly test --reporter=github --record
         env:
           VERCEL_BYPASS_TOKEN: ${{ secrets.VERCEL_BYPASS_TOKEN }}
           ENVIRONMENT_URL: ${{ github.event.deployment_status.environment_url }}
 
-      - name: Create summary # export the markdown report to the job summary.
+      - name: Create summary # 将 Markdown 报告输出到 GitHub Job 摘要
         id: create-summary
         run: cat checkly-github-report.md > $GITHUB_STEP_SUMMARY
 
-      - name: Deploy checks # if the test run was successful and we are on Production, deploy the checks
+      - name: Deploy checks # 若生产环境巡检通过，同步部署最新 Checkly 监控脚本
         id: deploy-checks
         if: steps.run-checks.outcome == 'success' && github.event.deployment_status.environment == 'Production'
         run: npx dotenv -c production -- npx checkly deploy --force

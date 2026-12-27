@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 10
 
     permissions:
-      contents: write # to be able to publish a GitHub release
-      issues: write # to be able to comment on released issues
-      pull-requests: write # to be able to comment on released pull requests
+      contents: write # 允许创建 GitHub Release 与打 Tag
+      issues: write # 允许在关联 Issue 中自动评论发布版本
+      pull-requests: write # 允许在关联 PR 中自动评论发布版本
 
     steps:
       - uses: actions/checkout@v6

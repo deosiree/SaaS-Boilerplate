@@ -2,10 +2,10 @@ name: Crowdin Action
 
 on:
   push:
-    branches: [main] # Run on push to the main branch
+    branches: [main] # 推送到 main 分支时触发
   schedule:
-    - cron: '0 5 * * *' # Run every day at 5am
-  workflow_dispatch: # Run manually
+    - cron: '0 5 * * *' # 每天凌晨 5 点定时同步
+  workflow_dispatch: # 支持手动触发
 
 jobs:
   synchronize-with-crowdin:
