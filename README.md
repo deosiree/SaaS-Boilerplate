@@ -124,14 +124,25 @@ npm run check:i18n      # 检查 zh.json / en.json / fr.json 词条同步
 npm run test            # 运行 Vitest 单元测试与组件测试
 ```
 
-### 数据库操作
+### 数据库操作与本地存储原理
+
+#### 为什么本地数据库不在 Docker 里？它在哪里？
+
+本项目本地开发使用 **PGlite（`@electric-sql/pglite` + `@electric-sql/pglite-socket`）**——它是把完整的 PostgreSQL 编译为 WebAssembly 直接跑在 Node.js 进程里，实现**免 Docker 零配置开箱即跑**：
+
+- **数据存放在哪**：持久化保存在项目根目录的 **`local.db`** 中（已被 `.gitignore` 忽略，不会提交到 Git）。
+- **如何连接**：执行 `npm run dev`（或 `pnpm dev`）时，`db-server:file` 会在后台拉起监听 `127.0.0.1:5432` 的本地 PostgreSQL Socket 服务，将数据落盘到 `local.db` 并自动执行迁移；业务代码依然通过标准 `pg` 驱动连接 `.env` 里的 `DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/postgres`。
+- **上线生产怎么切库**：部署时只需把环境变量 `DATABASE_URL` 换成云端 PostgreSQL（如 Neon、Supabase、RDS）或你自己 Docker 部署的 PostgreSQL 地址，**业务代码一行不用改**。
+- **可视化查看表数据**：保持 `pnpm dev` / `npm run dev` 运行着（让 `5432` 端口在线），另开一个终端执行 `pnpm run db:studio`（或 `npm run db:studio`），即可打开 Drizzle Studio 查看所有表与数据。
+
+#### 常用数据库命令
 
 修改 `src/models/Schema.ts` 后，执行：
 
 ```shell
 npm run db:generate     # 生成 Drizzle 迁移 SQL
 npm run db:migrate      # 手动执行迁移（npm run dev 会自动执行）
-npm run db:studio       # 打开 Drizzle Studio 可视化查看数据库
+npm run db:studio       # 打开 Drizzle Studio 可视化查看数据库（需先保持 dev 运行）
 ```
 
 ### 端到端测试（Playwright）
